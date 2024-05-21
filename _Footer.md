@@ -1,6 +1,6 @@
 # Step-by-step Guide to Create New Partition when we Add new hard disk within Linux
 
-![MindMapLVM](https://github.com/hammadattari/Linux/assets/44769452/c499ae23-fddb-40a0-b752-7502beab51ea)
+![MindMapLVM](https://github.com/hammadattari/Linux/assets/44769452/6e159643-83a7-4bc7-8fa3-1f1af3fe1c8c)
 
 1. ## Start fdisk:
     - sudo fdisk /dev/sdb (replace /dev/sdb with your disk device)
@@ -15,3 +15,19 @@
  - 8e (LVM partition type)
 4. ## Write changes:
   - w (make revisions)
+## When adding a new hard drive to an Ubuntu server, the best way to create partitions with LVM (Logical Volume Manager) is to follow these steps:
+
+1. ### Install LVM:
+    - sudo apt-get install lvm2 (if not already installed)
+2. ### Create a physical volume (PV):
+    - sudo pvcreate /dev/sdb (replace /dev/sdb with your new disk device)
+3. ###  Create a volume group (VG):
+    - sudo vgcreate myvg /dev/sdb (replace myvg with your desired VG name)
+4. ### Create logical volumes (LVs):
+    - sudo lvcreate -n mylv -L 100G myvg (replace mylv with your desired LV name and 100G with your desired size)
+5. ### Format and mount the LV:
+    - sudo mkfs.ext4 /dev/myvg/mylv
+    - sudo mount /dev/myvg/mylv /mnt
+6. ### Add the LV to the system:
+    - sudo blkid (get the UUID of the LV)
+    - sudo uuid="UUID_OF_LV" /dev/myvg/mylv /mnt ext4 defaults 0 0 (add to /etc/fstab)
