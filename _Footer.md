@@ -24,6 +24,7 @@
 3. ###  Create a volume group (VG):
     - sudo vgcreate myvg /dev/sdb (replace myvg with your desired VG name)
 4. ### Create logical volumes (LVs):
+    - sudo lvcreate -n mylv -l +100%FREE  myvg
     - sudo lvcreate -n mylv -L 100G myvg (replace mylv with your desired LV name and 100G with your desired size)
 5. ### Format and mount the LV:
     - sudo mkfs.ext4 /dev/myvg/mylv
