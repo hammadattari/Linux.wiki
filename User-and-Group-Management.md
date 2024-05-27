@@ -1,0 +1,2 @@
+# User managements
+Linux has two types of users or administrators: root, who have full control of the system, and Nonroot, who have limited access and permissions, like applications or normal users such as ALI, Ahmed Hammad, etc.
